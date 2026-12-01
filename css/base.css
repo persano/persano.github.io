@@ -1137,7 +1137,8 @@ ul:not([class]) li {
 .app-grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 22rem));
+  justify-content: center;
   gap: 1.5rem;
   margin: 2.5rem 0;
 }
@@ -1151,6 +1152,8 @@ ul:not([class]) li {
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 0.85rem;
   transition: transform var(--dur-interaction) var(--ease-spring-gentle), box-shadow var(--dur-interaction) var(--ease-spring-gentle), border-color var(--dur-interaction) ease;
 }
@@ -1174,7 +1177,6 @@ ul:not([class]) li {
 .app-card a {
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
   padding: 0.55rem 1.4rem;
   font-weight: 600;
   font-size: 0.95rem;
