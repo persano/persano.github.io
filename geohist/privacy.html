@@ -27,7 +27,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="header-brand">
-        <img class="brand-icon" src="/geohist/icon.png" alt="" width="28" height="28">
+        <img class="brand-icon" src="/geohist/icon-64.webp" alt="" width="28" height="28">
         <span class="brand-name">GeoHist Trivia</span>
       </a>
       <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
@@ -46,37 +46,50 @@
   </header>
   <main>
     <h1>Privacy Policy — GeoHist Trivia</h1>
-    <p><strong>Last updated:</strong> September 8, 2026</p>
+    <p><strong>Last updated:</strong> December 1, 2026</p>
     <p class="lang-notice">This page is in English — Esta página está en inglés — Esta página está em inglês.</p>
     <p>This Privacy Policy describes how information is collected, used, and shared when you use the mobile app <strong>GeoHist Trivia</strong> (the "App") or visit this website. By using the App, you accept the practices described in this policy.</p>
 
     <h2>1. Who is responsible</h2>
     <p>GeoHist Trivia is published by <strong>Santiago David Postorivo</strong>. For any privacy question or request, contact: <a href="mailto:santiagopostorivo@gmail.com">santiagopostorivo@gmail.com</a>.</p>
 
-    <h2>2. App data: offline-first, local-only</h2>
-    <p>GeoHist Trivia is designed to keep your privacy as a priority. The App works mostly locally (<em>offline-first</em>) and <strong>does not collect or store personal identifying information on its own servers</strong> (such as your name, address, or email). All game progress, levels, medals, and settings are saved locally on your device.</p>
+    <h2>2. App data: stored on your device</h2>
+    <p>GeoHist Trivia works mostly offline. Your game progress, levels, medals, settings, match history and any questions you write in the Question Factory are saved on your device. The App has no user accounts of its own and does not ask for your name or address. The features below are the exceptions: they send limited data off your device only when you use them.</p>
 
-    <h2>3. Third-party services (SDK inventory)</h2>
-    <p>To enrich the user experience and maintain the project, the App and this website use third-party services provided by Google. These services may collect information and device identifiers under their own policies:</p>
+    <h2>3. Data the App sends</h2>
     <ul>
-      <li><strong>AdMob (Google Mobile Ads):</strong> used to show ads. AdMob may use your device's Android advertising ID to personalize the ads you see.</li>
-      <li><strong>Google Play Games Services:</strong> used for automatic sign-in, unlocking achievements, and global leaderboards. Touches your player profile, achievements, and leaderboard scores.</li>
-      <li><strong>Google Play Billing:</strong> handles secure in-app purchase processing (for example, the "Remove Ads" option). Payment data is handled entirely by Google; we never access your financial data or credit cards.</li>
-      <li><strong>Firebase Analytics (website only):</strong> website analytics are consent-gated — collected only after the visitor grants consent.</li>
-      <li><strong>Firestore via the contact form (website only):</strong> stores the message content you submit through the contact form.</li>
-      <li><strong>reCAPTCHA / Firebase App Check (website only):</strong> when you submit the contact form, Google's reCAPTCHA runs in the background to protect the form from abuse. It is an anti-abuse mechanism, not measurement — it runs regardless of your analytics cookie choice, and only when you submit the form.</li>
+      <li><strong>Online duels:</strong> when you search for an online opponent, the App connects to our duel server (hosted on Google Cloud). It sends a player ID (a random ID made for that session, not linked to your device or account), your display name (the name you chose, otherwise your Play Games name, otherwise a generated name), chosen avatar, duel rating and app version, plus your answers and answer times during the match. Your opponent sees your display name, avatar and rating. The server keeps matches in memory and does not store them in a database. Its connection logs (the session player ID, rating and app version) are kept by Google Cloud Logging for 30 days and then deleted automatically.</li>
+      <li><strong>Nearby duels:</strong> playing with someone in the same room uses Google Nearby Connections over Bluetooth and Wi-Fi, directly between the two phones. On Android 12 and older, Android requires the location permission for this; the App never reads or stores your location.</li>
+      <li><strong>Feedback and question reports:</strong> when you send feedback or report a question from inside the App, it stores your message, the question and reason (for reports), the email address if you choose to add one, and technical details: app version, Android version, device brand and model, and language.</li>
+      <li><strong>Question packs:</strong> the App checks Firebase Storage in the background for new question packs and downloads them. No personal data is sent.</li>
+      <li><strong>Daily reminder:</strong> the optional daily reminder is scheduled on your device. No server sends it.</li>
     </ul>
 
-    <h2>4. Retention and deletion</h2>
-    <p>Messages are deleted after they are handled. All local app data (progress, levels, medals, and settings) is cleared when you uninstall the App. To request deletion of any data we hold, write to: <a href="mailto:santiagopostorivo@gmail.com">santiagopostorivo@gmail.com</a>.</p>
+    <h2>4. Third-party services (SDK inventory)</h2>
+    <p>The App and this website use third-party services provided by Google. These services may collect information and device identifiers under their own policies:</p>
+    <ul>
+      <li><strong>AdMob (Google Mobile Ads) and Google's consent form:</strong> used to show ads. In the European Economic Area and the UK, the App asks for your choice before any ad loads, and you can change it any time under Settings › Privacy options. AdMob may use your device's advertising ID to personalize the ads you see.</li>
+      <li><strong>Firebase Analytics and Firebase Crashlytics (App):</strong> usage statistics and crash reports. Both are off when the App starts and are turned on only after the consent step above. Analytics records which screens you open, which modes you start and when you finish onboarding and your first game; we do not attach a user ID or your name to it. Crash reports contain technical details of the crash and your device.</li>
+      <li><strong>Firebase Remote Config and Firebase App Check (App):</strong> Remote Config lets us adjust settings without an app update. App Check uses Google Play Integrity to confirm requests come from the real App.</li>
+      <li><strong>Google Play Games Services:</strong> used for sign-in, achievements, leaderboards, the weekly league and learning-path progress, and a cloud save of your progress in your Play Games account. Duels can show your Play Games profile picture.</li>
+      <li><strong>Google Play Billing:</strong> handles in-app purchases (for example, the "Remove Ads" option). Payment data is handled entirely by Google; we never access your financial data or credit cards.</li>
+      <li><strong>Firebase Analytics (website):</strong> website analytics are consent-gated — collected only after the visitor grants consent.</li>
+      <li><strong>Firestore via the contact form (website):</strong> stores the message content you submit through the contact form.</li>
+      <li><strong>reCAPTCHA / Firebase App Check (website):</strong> when you submit the contact form, Google's reCAPTCHA runs in the background to protect the form from abuse. It is an anti-abuse mechanism, not measurement — it runs regardless of your analytics cookie choice, and only when you submit the form.</li>
+    </ul>
 
-    <h2>5. Third-party policies</h2>
+    <h2>5. Retention and deletion</h2>
+    <p>Contact messages, feedback and question reports are kept only as long as we need them to reply or fix the problem. They are not deleted automatically, so write to us and we will delete yours. Duel server logs are deleted automatically after 30 days.</p>
+    <p>Uninstalling the App deletes the data on your device (progress, levels, medals, settings and your own questions). Two copies can remain, and you control both: Android's own backup to your Google account, if you have it turned on, and the cloud save in your Play Games account if you signed in. You can delete these from your Google account settings.</p>
+    <p>To request deletion of any data we hold, write to: <a href="mailto:santiagopostorivo@gmail.com">santiagopostorivo@gmail.com</a>.</p>
+
+    <h2>6. Third-party policies</h2>
     <p>You can read <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy here</a>.</p>
 
-    <h2>6. Changes to this policy</h2>
+    <h2>7. Changes to this policy</h2>
     <p>We reserve the right to update this Privacy Policy. Any change or legal optimization will be reflected in this same document and URL.</p>
 
-    <h2>7. Contact</h2>
+    <h2>8. Contact</h2>
     <p>If you have any questions about this Privacy Policy or the processing of your data, contact: <a href="mailto:santiagopostorivo@gmail.com">santiagopostorivo@gmail.com</a>.</p>
   </main>
   <footer>

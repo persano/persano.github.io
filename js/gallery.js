@@ -17,8 +17,8 @@
     if (!dotsContainer) {
       dotsContainer = document.createElement('div');
       dotsContainer.className = 'gallery-dots';
-      dotsContainer.setAttribute('role', 'tablist');
-      dotsContainer.setAttribute('aria-label', 'Screenshot navigation');
+      dotsContainer.setAttribute('role', 'group');
+      dotsContainer.setAttribute('aria-labelledby', 'gallery-title');
       galleryGrid.after(dotsContainer);
     }
 
@@ -26,9 +26,10 @@
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'gallery-dot' + (idx === 0 ? ' active' : '');
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', `Screenshot ${idx + 1} of ${tiles.length}`);
-      dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      // Labelled by the tile caption, so the name follows the i18n swap.
+      const caption = tile.querySelector('.tile-caption');
+      if (caption && caption.id) dot.setAttribute('aria-labelledby', caption.id);
+      if (idx === 0) dot.setAttribute('aria-current', 'true');
       dot.addEventListener('click', () => {
         tile.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       });
@@ -59,7 +60,8 @@
         dots.forEach((d, i) => {
           const isActive = i === closestIdx;
           d.classList.toggle('active', isActive);
-          d.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
         });
       });
     }, { passive: true });
@@ -70,7 +72,7 @@
       dialog = document.createElement('dialog');
       dialog.id = 'gallery-lightbox';
       dialog.className = 'lightbox-dialog';
-      dialog.setAttribute('aria-label', 'Screenshot preview');
+      dialog.setAttribute('aria-labelledby', 'lightbox-caption');
 
       dialog.innerHTML = `
         <div class="lightbox-content">
@@ -81,7 +83,7 @@
             </svg>
           </button>
           <img class="lightbox-img" src="" alt="" width="720" height="1600">
-          <p class="lightbox-caption"></p>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
         </div>
       `;
       document.body.appendChild(dialog);
@@ -92,8 +94,8 @@
     const closeBtn = dialog.querySelector('.lightbox-close');
     let triggerElement = null;
 
-    function openLightbox(tile) {
-      triggerElement = tile;
+    function openLightbox(tile, trigger) {
+      triggerElement = trigger;
       const img = tile.querySelector('img');
       const caption = tile.querySelector('.tile-caption');
 
@@ -125,16 +127,8 @@
     }
 
     tiles.forEach(tile => {
-      tile.setAttribute('tabindex', '0');
-      tile.setAttribute('role', 'button');
-      tile.setAttribute('aria-haspopup', 'dialog');
-      tile.addEventListener('click', () => openLightbox(tile));
-      tile.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openLightbox(tile);
-        }
-      });
+      const trigger = tile.querySelector('.gallery-open');
+      if (trigger) trigger.addEventListener('click', () => openLightbox(tile, trigger));
     });
 
     closeBtn.addEventListener('click', (e) => {

@@ -32,7 +32,7 @@ The repo's legacy `*.github.io` Pages host still dual-serves the same content an
 | CSS | One shared stylesheet `css/base.css`: CSS custom properties + small utility layer + `[dir="rtl"]` block + `.proof-*` block. No Tailwind. |
 | Firebase JS SDK | **12.18.0 exact-pinned** via gstatic ESM CDN (`https://www.gstatic.com/firebasejs/12.18.0/`), modular API only — never `*-compat.js` builds; never `npm install firebase` (the CDN import IS the dependency) |
 | Firebase products | Analytics + Anonymous Auth + Firestore (cloud Firestore, not RTDB) |
-| i18n | Single-URL keyed-engine dictionary swap — 20 supported languages, 19 JSON dictionaries, 178-key exact surface (details below) |
+| i18n | Single-URL keyed-engine dictionary swap — 20 supported languages, 19 JSON dictionaries, 179-key exact surface (details below) |
 | SEO | Hand-rolled `sitemap.xml` (6 apex `<loc>` entries, no lastmod) + `robots.txt` (apex Sitemap line) + SoftwareApplication + MobileApplication JSON-LD + Open Graph (OG image 1200×630) + `favicon.ico` (single-entry ICO built via node built-ins) + `app-ads.txt` + GSC verification file |
 | CI validate chain | `npm run validate` = `validate:html && validate:domain && validate:links && validate:i18n-detect && validate:i18n` |
 | CI deploy chain | `actions/checkout@v7` → `actions/configure-pages@v6` → `actions/upload-pages-artifact@v5` → `actions/deploy-pages@v5` (`.github/workflows/deploy.yml`; Node 24; `npm ci` with setup-node `cache: npm`; lockfile committed since Phase 5) |
@@ -62,7 +62,7 @@ These are LOCKED decisions with shipped code behind them. Changing any of them i
 - One URL set — no per-language pages. EN is the shipped raw HTML markup baseline (there is no `en.json`; EN lives in the markup).
 - `js/i18n.js` (classic defer script, module-free, zero globals) snapshots the EN baseline exactly once, resolves the visitor's language (stored `persano.lang` preference > first supported match across `navigator.languages` via the table-driven DETECT_TABLE > `en`), fetches a same-origin flat JSON dictionary from `/js/i18n/` and swaps keyed text/attributes in place — `textContent` and `setAttribute` ONLY, because keyed nodes carry plain text (no markup-parsing DOM assignment anywhere).
 - 20 supported languages (switcher order = established trio first, then Latin, Cyrillic, Greek, Indic, Arabic, CJK script groups): en, es, pt-BR, fr, de, it, nl, pl, tr, vi, id, ru, el, hi, bn, ar, ur, ja, ko, zh.
-- **19 JSON dictionaries** in `js/i18n/` — 178-key exact surface with per-dictionary set-equality, CI-gated by `scripts/i18n-keycheck.mjs`.
+- **19 JSON dictionaries** in `js/i18n/` — 179-key exact surface with per-dictionary set-equality, CI-gated by `scripts/i18n-keycheck.mjs`.
 - Keyed nodes are plain-text-only. Failure policy: any storage, fetch, parse, or per-node dictionary miss degrades silently — the page keeps its current (EN-by-default) content, no error UI, no persistence.
 - RTL `ar`/`ur`: `<html dir>` flip in the same pass as the lang sync + the `[dir="rtl"]` CSS block + per-language line-height overrides.
 - Native `<select>` switcher with ×20 endonyms in the fixed grouped display order (order-insensitive detection; the array IS the display order).
@@ -130,8 +130,8 @@ js/i18n.js                    # keyed-engine dictionary swap (snapshot → resol
 js/consent.js                 # consent banner + load-gated Analytics import
 js/contact.js                 # form + App Check probe/init/token-race + anonymous auth + Firestore
 js/firebase-config.js         # public-by-design Firebase web config
-js/i18n/*.json                # 19 dictionaries, 178-key exact surface
-scripts/i18n-keycheck.mjs     # 178×19 set-equality + value-quality + CJK punct + star-uniqueness gates
+js/i18n/*.json                # 19 dictionaries, 179-key exact surface
+scripts/i18n-keycheck.mjs     # 179×19 set-equality + value-quality + CJK punct + star-uniqueness gates
 scripts/check-no-old-domain.mjs  # legacy-host CI gate (enforces AGENTS.md too)
 scripts/i18n-detect.test.mjs  # language-detection unit tests
 scripts/i18n-surface.mjs      # key-surface inventory
