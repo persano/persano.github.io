@@ -61,6 +61,7 @@
         <div class="form-field">
           <label for="contact-email" data-i18n="contact.form.email">Email</label>
           <input type="email" id="contact-email" name="email" maxlength="254" autocomplete="email">
+          <p class="form-status" id="contact-email-error" role="status" aria-live="polite" data-status="invalid-email" data-i18n="contact.status.invalid-email" hidden>Please enter a valid email address.</p>
         </div>
         <div class="form-field">
           <label for="contact-topic" data-i18n="contact.form.topic">Topic</label>
@@ -70,10 +71,12 @@
             <option value="feedback" data-i18n="contact.topic.feedback">Feedback</option>
             <option value="deletion" data-i18n="contact.topic.deletion">Request data deletion</option>
           </select>
+          <p class="form-status" id="contact-topic-error" role="status" aria-live="polite" data-status="invalid-topic" data-i18n="contact.status.invalid-topic" hidden>Please pick a topic.</p>
         </div>
         <div class="form-field">
           <label for="contact-message" data-i18n="contact.form.message">Message</label>
           <textarea id="contact-message" name="message" maxlength="5000" rows="6"></textarea>
+          <p class="form-status" id="contact-message-error" role="status" aria-live="polite" data-status="invalid-message" data-i18n="contact.status.invalid-message" hidden>Please write a message (up to 5000 characters).</p>
         </div>
         <div class="hp-field" aria-hidden="true">
           <label for="hp_website">Website</label>
@@ -83,13 +86,9 @@
         <p class="form-status" role="status" aria-live="polite" data-status="sending" data-i18n="contact.status.sending" hidden>Sending…</p>
         <p class="form-status" role="status" aria-live="polite" data-status="success" data-i18n="contact.status.success" hidden>Thanks — your message is on its way.</p>
         <p class="form-status" role="status" aria-live="polite" data-status="error" data-i18n="contact.status.error" hidden>Your message couldn't be sent — write to santiagopostorivo@gmail.com.</p>
-        <p class="form-status" role="status" aria-live="polite" data-status="appcheck" data-i18n="contact.status.appcheck" hidden>We couldn't verify this message — please email santiagopostorivo@gmail.com.</p>
-        <p class="form-status" role="status" aria-live="polite" data-status="invalid-email" data-i18n="contact.status.invalid-email" hidden>Please enter a valid email address.</p>
-        <p class="form-status" role="status" aria-live="polite" data-status="invalid-message" data-i18n="contact.status.invalid-message" hidden>Please write a message (up to 5000 characters).</p>
-        <p class="form-status" role="status" aria-live="polite" data-status="invalid-topic" data-i18n="contact.status.invalid-topic" hidden>Please pick a topic.</p>
-      </form>
+        <p class="form-status" role="status" aria-live="polite" data-status="appcheck" data-i18n="contact.status.appcheck" hidden>We couldn't verify this message — please email santiagopostorivo@gmail.com.</p>      </form>
 
-      <p data-i18n="contact.deletion.text">Data-deletion requests can be filed right here: pick the "Request data deletion" topic in the form above, or write to santiagopostorivo@gmail.com. Every request is handled manually — the messages are deleted and you get a confirmation by email. Messages are deleted after they are handled.</p>
+      <p data-i18n="contact.deletion.text">Data-deletion requests can be filed right here: pick the "Request data deletion" topic in the form above, or write to santiagopostorivo@gmail.com. Every request is handled manually — the messages are deleted and you get a confirmation by email.</p>
     </section>
   </main>
   <footer>

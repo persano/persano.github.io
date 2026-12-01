@@ -363,8 +363,19 @@
     }
     var values = readValues();
     var problem = validate(values);
+    var fields = { 'invalid-email': emailEl, 'invalid-topic': topicEl, 'invalid-message': messageEl };
+    for (var k in fields) {
+      if (k === problem) {
+        fields[k].setAttribute('aria-invalid', 'true');
+        fields[k].setAttribute('aria-describedby', statusEls[k].id);
+      } else {
+        fields[k].removeAttribute('aria-invalid');
+        fields[k].removeAttribute('aria-describedby');
+      }
+    }
     if (problem) {
       showStatus(problem);
+      fields[problem].focus();
       return;
     }
     submitButton.disabled = true;              /* in-flight double-submit guard */
