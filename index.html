@@ -68,7 +68,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="/" class="header-brand">
-        <img class="brand-icon" src="/geohist/icon.png" alt="" width="28" height="28">
+        <img class="brand-icon" src="/geohist/icon-64.webp" alt="" width="28" height="28">
         <span class="brand-name">GeoHist Trivia</span>
       </a>
       <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
@@ -87,7 +87,7 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-icon" src="/geohist/icon.png" alt="GeoHist Trivia app icon" width="112" height="112" data-i18n-attr="alt:geohist.hero.icon.alt" data-i18n-attr-only>
+      <img class="hero-icon" src="/geohist/icon-264.webp" alt="GeoHist Trivia app icon" width="112" height="112" data-i18n-attr="alt:geohist.hero.icon.alt" data-i18n-attr-only>
       <div class="hero-copy">
         <h1 id="hero-title" data-i18n="geohist.hero.title">GeoHist Trivia</h1>
         <p data-i18n="geohist.hero.tagline">Pack your bags — we're traveling through time.</p>
@@ -140,30 +140,30 @@
     <section class="features" aria-labelledby="features-title">
       <h2 id="features-title" data-i18n="geohist.features.title">What's packed inside</h2>
       <div class="feature-group">
-        <h2 data-i18n="geohist.features.trivia.title">Trivia</h2>
+        <h3 data-i18n="geohist.features.trivia.title">Trivia</h3>
         <ul>
-          <li data-i18n="geohist.features.trivia.1">Multiple game modes based on History and Geography — flags, capitals, maps, events and more.</li>
-          <li data-i18n="geohist.features.trivia.2">An interactive UI built entirely with Jetpack Compose for a modern, fluid experience.</li>
-          <li data-i18n="geohist.features.trivia.3">Integrated background music with a perceptual volume curve and interactive sound effects.</li>
+          <li data-i18n="geohist.features.trivia.1">Some question categories: flags, capitals, coats of arms, cities and islands, famous figures on the map, events in time, and art.</li>
+          <li data-i18n="geohist.features.trivia.2">Timed questions and answer streaks — chain correct answers to keep your run alive.</li>
+          <li data-i18n="geohist.features.trivia.3">A procedurally generated soundtrack and sound effects.</li>
         </ul>
       </div>
       <div class="feature-group">
-        <h2 data-i18n="geohist.features.playgames.title">Google Play Games</h2>
+        <h3 data-i18n="geohist.features.playgames.title">Google Play Games</h3>
         <ul>
-          <li data-i18n="geohist.features.playgames.1">Seamless sign-in, cloud saves, achievements, and leaderboards.</li>
+          <li data-i18n="geohist.features.playgames.1">Sign in with Google Play Games for cloud saves, achievements, and leaderboards.</li>
         </ul>
       </div>
       <div class="feature-group">
-        <h2 data-i18n="geohist.features.offline.title">Offline</h2>
+        <h3 data-i18n="geohist.features.offline.title">Offline</h3>
         <ul>
-          <li data-i18n="geohist.features.offline.1">The core game requires no internet connection.</li>
-          <li data-i18n="geohist.features.offline.2">Achievements are queued and synced once a connection is established.</li>
+          <li data-i18n="geohist.features.offline.1">No signal? The core game plays fully offline.</li>
+          <li data-i18n="geohist.features.offline.2">Achievements earned offline sync the next time you are online.</li>
         </ul>
       </div>
       <div class="feature-group">
-        <h2 data-i18n="geohist.features.iap.title">In-App Purchases</h2>
+        <h3 data-i18n="geohist.features.iap.title">In-App Purchases</h3>
         <ul>
-          <li data-i18n="geohist.features.iap.1">Unlock premium content or support development — try the Remove Ads option.</li>
+          <li data-i18n="geohist.features.iap.1">Free to play. Optional purchases unlock premium content or remove ads.</li>
         </ul>
       </div>
     </section>
@@ -172,33 +172,42 @@
       <h2 id="gallery-title" data-i18n="geohist.gallery.title">See the world, answer the past</h2>
       <ul class="gallery-grid">
         <li class="gallery-tile">
-          <img src="/geohist/screenshots/screenshot.menu.webp" alt="Main menu screen of GeoHist Trivia" width="720" height="1600" loading="lazy" data-i18n-attr="alt:geohist.gallery.alt.menu" data-i18n-attr-only>
-          <p class="tile-caption" data-i18n="geohist.gallery.caption.menu">Main menu</p>
+          <button type="button" class="gallery-open" aria-haspopup="dialog"><img src="/geohist/screenshots/screenshot.menu.webp" alt="Main menu screen of GeoHist Trivia" width="720" height="1600" loading="lazy" data-i18n-attr="alt:geohist.gallery.alt.menu" data-i18n-attr-only></button>
+          <p class="tile-caption" id="caption-menu" data-i18n="geohist.gallery.caption.menu">Main menu</p>
         </li>
         <li class="gallery-tile">
-          <img src="/geohist/screenshots/screenshot.map.webp" alt="Map mode screen — placing a city on the world map" width="720" height="1600" loading="lazy" data-i18n-attr="alt:geohist.gallery.alt.map" data-i18n-attr-only>
-          <p class="tile-caption" data-i18n="geohist.gallery.caption.map">Map mode</p>
+          <button type="button" class="gallery-open" aria-haspopup="dialog"><img src="/geohist/screenshots/screenshot.map.webp" alt="Pin-Drop Geo-Locator — marking a place on the world map" width="720" height="1600" loading="lazy" data-i18n-attr="alt:geohist.gallery.alt.map" data-i18n-attr-only></button>
+          <p class="tile-caption" id="caption-map" data-i18n="geohist.gallery.caption.map">Pin-Drop Geo-Locator</p>
         </li>
         <li class="gallery-tile">
-          <img src="/geohist/screenshots/screenshot.flags.webp" alt="Encyclopedia screen — flags, maps and the historical atlas in one place" width="720" height="1600" loading="lazy" data-i18n-attr="alt:geohist.gallery.alt.flags" data-i18n-attr-only>
-          <p class="tile-caption" data-i18n="geohist.gallery.caption.flags">Encyclopedia</p>
+          <button type="button" class="gallery-open" aria-haspopup="dialog"><img src="/geohist/screenshots/screenshot.flags.webp" alt="Encyclopedia screen — flags, maps and the historical atlas in one place" width="720" height="1600" loading="lazy" data-i18n-attr="alt:geohist.gallery.alt.flags" data-i18n-attr-only></button>
+          <p class="tile-caption" id="caption-flags" data-i18n="geohist.gallery.caption.flags">Encyclopedia</p>
         </li>
         <li class="gallery-tile">
-          <img src="/geohist/screenshots/screenshot.timeline.webp" alt="Time Attack screen — photo clues against the clock" width="720" height="1600" loading="lazy" data-i18n-attr="alt:geohist.gallery.alt.timeline" data-i18n-attr-only>
-          <p class="tile-caption" data-i18n="geohist.gallery.caption.timeline">Time Attack</p>
+          <button type="button" class="gallery-open" aria-haspopup="dialog"><img src="/geohist/screenshots/screenshot.timeline.webp" alt="Time Attack screen — photo clues against the clock" width="720" height="1600" loading="lazy" data-i18n-attr="alt:geohist.gallery.alt.timeline" data-i18n-attr-only></button>
+          <p class="tile-caption" id="caption-timeline" data-i18n="geohist.gallery.caption.timeline">Time Attack</p>
         </li>
       </ul>
+      <dialog id="gallery-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption">
+        <div class="lightbox-content">
+          <button type="button" class="lightbox-close" aria-label="Close preview" data-i18n-attr="aria-label:geohist.gallery.close" data-i18n-attr-only>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <img class="lightbox-img" src="data:," alt="" width="720" height="1600">
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+      </dialog>
     </section>
 
     <section id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title" data-i18n="geohist.faq.title">Frequently asked questions</h2>
       <details class="faq-item" name="geohist-faq">
         <summary data-i18n="geohist.faq.data.q">Does GeoHist Trivia collect my data?</summary>
-        <p data-i18n="geohist.faq.data.a">The App works mostly locally (offline-first) and does not collect or store personal identifying information on its own servers. All game progress, levels, medals, and settings are saved locally on your device. The App and this website use third-party services provided by Google: AdMob (Google Mobile Ads), Google Play Games Services, Google Play Billing, Firebase Analytics (website only), and Firestore via the contact form (website only). Messages are deleted after they are handled.</p>
+        <p data-i18n="geohist.faq.data.a">The App works mostly locally (offline-first) and does not collect or store personal identifying information on its own servers. The App and this website use third-party services provided by Google: AdMob (Google Mobile Ads), Google Play Games Services, Google Play Billing, Firebase Analytics (website only), and Firestore via the contact form (website only). Messages are deleted after they are handled.</p>
       </details>
       <details class="faq-item" name="geohist-faq">
         <summary data-i18n="geohist.faq.offline.q">Can I play offline?</summary>
-        <p data-i18n="geohist.faq.offline.a">Yes — the App works mostly locally (offline-first), so you can play wherever your travels take you. All game progress, levels, medals, and settings are saved locally on your device.</p>
+        <p data-i18n="geohist.faq.offline.a">Yes — the App works mostly locally (offline-first), so you can play wherever your travels take you.</p>
       </details>
       <details class="faq-item" name="geohist-faq">
         <summary data-i18n="geohist.faq.devices.q">What devices does it run on?</summary>

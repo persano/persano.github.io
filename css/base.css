@@ -85,6 +85,12 @@ main {
   padding: 3rem max(1.25rem, env(safe-area-inset-right)) max(4rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
 }
 
+@media (max-width: 640px) {
+  main {
+    padding-top: 1rem;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
@@ -99,13 +105,11 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-size: clamp(2.25rem, 8vw, 4rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  background: linear-gradient(180deg, #fefaf0 0%, #eadaba 75%, #d9a951 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  color: #eadaba;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
 }
 
 h2 {
@@ -150,6 +154,7 @@ ul:not([class]) li {
   top: 0;
   z-index: 50;
   background-color: rgba(26, 20, 16, 0.88);
+  /* unslop-anything-ignore glass-everywhere: sticky header is a bar over scrolling content */
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(201, 184, 154, 0.16);
@@ -293,7 +298,6 @@ ul:not([class]) li {
   background-color: rgba(217, 169, 81, 0.16);
   border-color: rgba(217, 169, 81, 0.45);
   font-weight: 600;
-  box-shadow: 0 0 14px rgba(217, 169, 81, 0.2);
 }
 
 .site-nav a[aria-current="page"]::before {
@@ -345,7 +349,6 @@ ul:not([class]) li {
   .menu-toggle[aria-expanded="true"] {
     background: rgba(217, 169, 81, 0.18);
     border-color: rgba(217, 169, 81, 0.55);
-    box-shadow: 0 0 14px rgba(217, 169, 81, 0.25);
   }
 
   .menu-toggle[aria-expanded="true"] .hamburger-bar:nth-child(1) {
@@ -423,21 +426,11 @@ ul:not([class]) li {
   border-radius: 30px;
   border: 1px solid rgba(217, 169, 81, 0.45);
   background: linear-gradient(145deg, #2e241a, #1a1410);
+  /* unslop-anything-ignore glow-shadow */
   box-shadow:
     0 0 0 1px rgba(240, 230, 210, 0.12),
-    0 20px 40px -8px rgba(0, 0, 0, 0.8),
-    0 0 60px -10px rgba(217, 169, 81, 0.4);
+    0 20px 40px -8px rgba(0, 0, 0, 0.8);
   transition: transform var(--dur-interaction) var(--ease-spring-gentle), box-shadow var(--dur-interaction) var(--ease-spring-gentle);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .hero-icon:hover {
-    transform: translateY(-4px) scale(1.03);
-    box-shadow:
-      0 0 0 1px rgba(217, 169, 81, 0.7),
-      0 24px 50px -8px rgba(0, 0, 0, 0.85),
-      0 0 70px -8px rgba(217, 169, 81, 0.5);
-  }
 }
 
 .hero-copy {
@@ -451,7 +444,6 @@ ul:not([class]) li {
   margin-top: 0.85rem;
   margin-bottom: 1rem;
   letter-spacing: 0.01em;
-  text-shadow: 0 0 24px rgba(143, 195, 189, 0.35);
 }
 
 .hero-copy > p:last-of-type {
@@ -470,8 +462,6 @@ ul:not([class]) li {
   margin-top: 0.5rem;
   border-radius: 1.25rem;
   background: linear-gradient(180deg, rgba(46, 36, 26, 0.75) 0%, rgba(26, 20, 16, 0.9) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(217, 169, 81, 0.4);
   box-shadow:
     0 6px 20px -2px rgba(0, 0, 0, 0.6),
@@ -499,6 +489,54 @@ ul:not([class]) li {
   min-height: 52px;
   height: 56px;
   width: auto;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    gap: 1rem;
+    padding: 1.75rem 1rem 2rem;
+  }
+
+  .hero-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+  }
+
+  .hero-copy > p:first-of-type {
+    margin-top: -0.25rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-copy > p:last-of-type {
+    font-size: 1rem;
+    line-height: 1.55;
+    order: 1;
+  }
+
+  /* Short phones (360x640 class): reclaim vertical space so the badge clears the consent banner */
+  @media (max-height: 700px) {
+    .hero {
+      padding-top: 1rem;
+    }
+
+    .hero-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+    }
+  }
+
+  /* Phones: badge right after the tagline so its height doesn't depend on the
+     description's length per language (ru/el/de pushed it under the consent banner).
+     The badge is the hero's only focusable element, so Tab order is unchanged. */
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-copy > p:first-of-type {
+    margin-bottom: 0;
+  }
 }
 
 /* ---- Proof strip (SEO-05: four stat pills, trust band) ----
@@ -550,8 +588,6 @@ ul:not([class]) li {
   padding: 0.55rem 0.85rem;
   border-radius: 9999px;
   background: rgba(36, 28, 20, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(201, 184, 154, 0.16);
   box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(240, 230, 210, 0.08);
   transition: transform var(--dur-micro) var(--ease-spring-snappy), border-color var(--dur-micro) ease;
@@ -607,7 +643,7 @@ ul:not([class]) li {
   font-weight: 600;
 }
 
-/* ---- Features: Modern Bento Grid (LNDG-02) ---- */
+/* ---- Features: flat two-column list (unslop 2026-12-01: was a card bento) ---- */
 
 .features {
   margin-top: 5rem;
@@ -618,54 +654,28 @@ ul:not([class]) li {
   margin: 0 auto 2.5rem;
 }
 
+/* Columns, not a grid: groups have 1-3 bullets, so they pack without empty cells */
 @media (min-width: 840px) {
   .features {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 1.5rem;
-    align-items: stretch;
+    columns: 2;
+    column-gap: 3.5rem;
   }
 
   .features > h2:first-child {
-    grid-column: 1 / -1;
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-
-  .features > .feature-group:nth-of-type(1) {
-    grid-column: span 7;
-  }
-
-  .features > .feature-group:nth-of-type(2) {
-    grid-column: span 5;
-  }
-
-  .features > .feature-group:nth-of-type(3) {
-    grid-column: span 6;
-  }
-
-  .features > .feature-group:nth-of-type(4) {
-    grid-column: span 6;
+    column-span: all;
   }
 }
 
 .feature-group {
-  background: linear-gradient(165deg, rgba(42, 32, 23, 0.8) 0%, rgba(26, 20, 15, 0.92) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(201, 184, 154, 0.18);
-  box-shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(240, 230, 210, 0.12);
-  border-radius: 1.25rem;
-  padding: 1.75rem 2rem;
-  margin-bottom: 1.25rem;
-  position: relative;
-  overflow: hidden;
-  transition: transform var(--dur-interaction) var(--ease-spring-gentle), box-shadow var(--dur-interaction) var(--ease-spring-gentle), border-color var(--dur-interaction) ease;
+  margin-bottom: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: var(--hairline-gold);
+  break-inside: avoid;
 }
 
 .feature-group h2,
 .feature-group h3 {
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
   font-size: 1.35rem;
   font-weight: 600;
   color: var(--color-accent);
@@ -673,32 +683,21 @@ ul:not([class]) li {
 }
 
 .feature-group ul {
-  list-style: none;
   margin: 0;
-  padding: 0;
+  padding-inline-start: 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .feature-group li {
-  position: relative;
-  padding-inline-start: 1.5rem;
   color: var(--color-fg);
   font-size: 0.98rem;
   line-height: 1.6;
 }
 
-.feature-group li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0.2rem;
-  top: 0.6rem;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-accent-2);
-  box-shadow: 0 0 8px rgba(143, 195, 189, 0.7);
+.feature-group li::marker {
+  color: var(--color-accent-2);
 }
 
 /* ---- Screenshot gallery: Editorial Device Showcase (D-13/D-23, Phase 18) ---- */
@@ -764,8 +763,26 @@ ul:not([class]) li {
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
-  cursor: pointer;
   transition: transform var(--dur-interaction) var(--ease-spring-gentle), box-shadow var(--dur-interaction) var(--ease-spring-gentle), border-color var(--dur-interaction) ease;
+}
+
+.gallery-open {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.gallery-open:focus-visible {
+  outline: none;
+}
+
+/* Ring on the phone frame: the tile clips (overflow: hidden) an outline on the inner button. */
+.gallery-tile:has(.gallery-open:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* phone speaker notch pill */
@@ -788,7 +805,6 @@ ul:not([class]) li {
     border-color: rgba(217, 169, 81, 0.8);
     box-shadow:
       0 24px 48px -6px rgba(0, 0, 0, 0.85),
-      0 0 28px -2px rgba(217, 169, 81, 0.35),
       inset 0 1px 2px rgba(255, 255, 255, 0.3);
   }
 }
@@ -821,8 +837,6 @@ ul:not([class]) li {
   margin: 0;
   padding: 0.65rem 0.5rem;
   background: linear-gradient(180deg, rgba(26, 20, 16, 0.8) 0%, rgba(16, 12, 9, 0.96) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid rgba(217, 169, 81, 0.25);
   text-align: center;
   font-size: 0.85rem;
@@ -851,8 +865,11 @@ ul:not([class]) li {
   height: 8px;
   border-radius: 9999px;
   background-color: rgba(201, 184, 154, 0.25);
+  background-clip: content-box;
+  box-sizing: content-box;
   border: none;
-  padding: 0;
+  padding: 8px;
+  margin: 0 -4px;
   cursor: pointer;
   transition: width var(--dur-interaction) var(--ease-spring-snappy), background-color var(--dur-micro) ease, transform var(--dur-micro) var(--ease-spring-snappy);
 }
@@ -860,7 +877,6 @@ ul:not([class]) li {
 .gallery-dot.active {
   width: 22px;
   background-color: var(--color-accent);
-  box-shadow: 0 0 8px rgba(217, 169, 81, 0.5);
 }
 
 /* Lightbox Modal (GAL-02) */
@@ -884,12 +900,15 @@ ul:not([class]) li {
   justify-content: center;
   opacity: 0;
   pointer-events: none;
+  /* keeps the closed dialog out of Tab order and the a11y tree (display stays flex for the layout) */
+  visibility: hidden;
   transition: opacity var(--dur-interaction) ease;
 }
 
 .lightbox-dialog[open] {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
 }
 
 .lightbox-content {
@@ -916,7 +935,7 @@ ul:not([class]) li {
   object-fit: contain;
   border-radius: 1.5rem;
   border: 2px solid rgba(217, 169, 81, 0.5);
-  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.9), 0 0 30px rgba(217, 169, 81, 0.25);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.9);
 }
 
 .lightbox-caption {
@@ -970,8 +989,6 @@ ul:not([class]) li {
 
 .faq-item {
   background: linear-gradient(180deg, rgba(40, 31, 22, 0.65) 0%, rgba(28, 21, 15, 0.8) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(201, 184, 154, 0.16);
   box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(240, 230, 210, 0.08);
   border-radius: 0.95rem;
@@ -982,7 +999,7 @@ ul:not([class]) li {
 
 .faq-item[open] {
   border-color: rgba(217, 169, 81, 0.45);
-  box-shadow: 0 8px 28px -2px rgba(0, 0, 0, 0.55), 0 0 20px -4px rgba(217, 169, 81, 0.18), inset 0 1px 0 rgba(240, 230, 210, 0.12);
+  box-shadow: 0 8px 28px -2px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(240, 230, 210, 0.12);
 }
 
 .faq-item summary {
@@ -1065,25 +1082,11 @@ ul:not([class]) li {
   }
 }
 
-/* Card hover lift (INT-02: scoped strictly to fine hover cursors) */
-@media (hover: hover) and (pointer: fine) {
-  .feature-group:hover,
-  .app-card:hover,
-  .mode-item:hover,
-  .changelog-entry:hover,
-  .about-dev:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.7), 0 0 24px -4px rgba(217, 169, 81, 0.2), inset 0 1px 0 rgba(240, 230, 210, 0.18);
-    border-color: rgba(217, 169, 81, 0.5);
-  }
-}
 
 /* ---- About the developer: Studio Card (D-12) ---- */
 
 .about-dev {
   background: linear-gradient(145deg, rgba(42, 32, 23, 0.8) 0%, rgba(24, 18, 13, 0.94) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(217, 169, 81, 0.3);
   box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(240, 230, 210, 0.14);
   border-radius: 1.25rem;
@@ -1118,7 +1121,7 @@ ul:not([class]) li {
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
-  transition: all var(--dur-micro) ease;
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, border-color var(--dur-micro) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1142,8 +1145,6 @@ ul:not([class]) li {
 .app-card {
   max-width: 34rem;
   background: linear-gradient(165deg, rgba(42, 32, 23, 0.8) 0%, rgba(26, 20, 15, 0.92) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(201, 184, 154, 0.18);
   box-shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(240, 230, 210, 0.12);
   border-radius: 1.25rem;
@@ -1167,7 +1168,7 @@ ul:not([class]) li {
   border-radius: 22px;
   border: 1px solid rgba(217, 169, 81, 0.45);
   background-color: var(--color-bg);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 24px rgba(217, 169, 81, 0.25);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
 }
 
 .app-card a {
@@ -1246,8 +1247,6 @@ ol {
 
 ol li {
   background: linear-gradient(165deg, rgba(42, 32, 23, 0.75) 0%, rgba(26, 20, 15, 0.9) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(201, 184, 154, 0.16);
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(240, 230, 210, 0.1);
   border-radius: 1rem;
@@ -1260,13 +1259,6 @@ ol li {
   transition: transform var(--dur-interaction) var(--ease-spring-gentle), box-shadow var(--dur-interaction) var(--ease-spring-gentle), border-color var(--dur-interaction) ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  ol li:hover {
-    transform: translateY(-3px);
-    border-color: rgba(217, 169, 81, 0.5);
-    box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.6), 0 0 16px -2px rgba(217, 169, 81, 0.2);
-  }
-}
 
 ol li::before {
   counter-increment: guide-step;
@@ -1286,12 +1278,14 @@ ol li::before {
   margin-top: -2px;
 }
 
-#modes-title {
+#modes-title,
+#passport-title {
   text-align: center;
   margin: 4.5rem auto 0.75rem;
 }
 
-#modes-title + p {
+#modes-title + p,
+#passport-title + p {
   text-align: center;
   max-width: 38rem;
   margin: 0 auto 2.5rem;
@@ -1317,8 +1311,6 @@ ol li::before {
 
 .mode-item {
   background: linear-gradient(165deg, rgba(42, 32, 23, 0.75) 0%, rgba(26, 20, 15, 0.9) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(201, 184, 154, 0.16);
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(240, 230, 210, 0.1);
   border-radius: 1rem;
@@ -1326,13 +1318,6 @@ ol li::before {
   transition: transform var(--dur-interaction) var(--ease-spring-gentle), box-shadow var(--dur-interaction) var(--ease-spring-gentle), border-color var(--dur-interaction) ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .mode-item:hover {
-    transform: translateY(-4px);
-    border-color: rgba(217, 169, 81, 0.5);
-    box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.65), 0 0 20px -2px rgba(217, 169, 81, 0.22);
-  }
-}
 
 .mode-item h3 {
   margin: 0 0 0.4rem;
@@ -1378,7 +1363,7 @@ main > section:last-of-type:not([aria-labelledby]) a {
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(217, 169, 81, 0.28);
+  box-shadow: var(--elevation-low);
   transition: transform var(--dur-micro) var(--ease-spring-snappy), background-color var(--dur-micro) ease;
 }
 
@@ -1554,7 +1539,6 @@ footer > p {
     color: var(--color-ink-on-gold);
     background-color: var(--color-accent);
     border-color: var(--color-accent);
-    box-shadow: 0 0 16px rgba(217, 169, 81, 0.4);
   }
 }
 
@@ -1562,12 +1546,24 @@ footer > p {
   transform: scale(0.96);
 }
 
+/* Phones: a shorter banner leaves the hero's Play badge visible */
+@media (max-width: 640px) {
+  .consent-banner {
+    gap: 0.6rem 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .consent-banner p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+}
+
 #contact-form {
   max-width: 36rem;
   margin: 0 auto 3rem;
   background: linear-gradient(165deg, rgba(42, 32, 23, 0.75) 0%, rgba(26, 20, 15, 0.9) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(201, 184, 154, 0.18);
   box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(240, 230, 210, 0.1);
   border-radius: 1.25rem;
@@ -1634,7 +1630,7 @@ footer > p {
   background: var(--color-accent);
   color: var(--color-ink-on-gold);
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(217, 169, 81, 0.25);
+  box-shadow: var(--elevation-low);
   transition: transform var(--dur-micro) var(--ease-spring-snappy), background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease;
 }
 
@@ -1685,8 +1681,6 @@ footer > p {
 
 .changelog-entry {
   background: linear-gradient(165deg, rgba(42, 32, 23, 0.75) 0%, rgba(26, 20, 15, 0.9) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(201, 184, 154, 0.16);
   box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(240, 230, 210, 0.1);
   border-radius: 1rem;
@@ -1696,13 +1690,6 @@ footer > p {
   transition: transform var(--dur-interaction) var(--ease-spring-gentle), box-shadow var(--dur-interaction) var(--ease-spring-gentle), border-color var(--dur-interaction) ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .changelog-entry:hover {
-    transform: translateY(-3px);
-    border-color: rgba(217, 169, 81, 0.5);
-    box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.6), 0 0 16px -2px rgba(217, 169, 81, 0.2);
-  }
-}
 
 .changelog-entry h2 {
   font-size: 1.35rem;
@@ -1777,7 +1764,7 @@ section[aria-labelledby="changelog-title"] > p:last-of-type a {
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  box-shadow: 0 4px 16px rgba(217, 169, 81, 0.28);
+  box-shadow: var(--elevation-low);
   transition: transform var(--dur-micro) var(--ease-spring-snappy), background-color var(--dur-micro) ease;
 }
 
