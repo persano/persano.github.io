@@ -8,13 +8,15 @@
     "validate:play-links": "node scripts/check-play-link.mjs",
     "validate:i18n": "node scripts/i18n-keycheck.mjs",
     "validate:i18n-detect": "node --test scripts/i18n-detect.test.mjs",
-    "validate:links": "linkinator . --recurse --skip \"https://geohisttrivia.com\" --skip \"play.google.com\" --skip \"policies.google.com\" --skip \"planning\" --skip \"node_modules\" --timeout 10000",
+    "validate:links": "linkinator . --recurse --skip \"https://geohisttrivia.com\" --skip \"play.google.com\" --skip \"policies.google.com\" --skip \"planning\" --skip \"node_modules\" --timeout 10000 --skip \"_site\"",
     "audit:a11y": "node scripts/a11y-audit.mjs",
     "convert:screenshots": "node scripts/make-webp.mjs",
-    "og:image": "node scripts/og-image.mjs"
+    "og:image": "node scripts/og-image.mjs",
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "@axe-core/cli": "4.13.0",
+    "esbuild": "0.28.2",
     "html-validate": "11.12.0",
     "lighthouse": "13.4.1",
     "linkinator": "8.1.0",

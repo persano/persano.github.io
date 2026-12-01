@@ -16,7 +16,7 @@ The repo's legacy `*.github.io` Pages host still dual-serves the same content an
 
 ### Constraints
 
-- **Tech stack**: plain HTML5/CSS3/vanilla ES2020+ JS — zero build step, no SSG, no framework; GitHub Pages native
+- **Tech stack**: plain HTML5/CSS3/vanilla ES2020+ JS — no SSG, no framework; the only build step is deploy-time minification (`npm run build` → `_site/`, esbuild), sources stay hand-authored and unminified
 - **Hosting**: GitHub Pages behind the apex custom domain `geohisttrivia.com` (HTTPS enforced); GeoHist landing at root `/`, portfolio hub at `/apps/`, `/geohist/` is a meta-refresh-0 stub to `/`; legacy host 301s path-preserved
 - **Deployment**: push → GitHub Actions CI (`validate` job) → Pages deploy (`deploy` job)
 - **Dependencies**: Firebase JS SDK via gstatic ESM CDN only; no other runtime dependencies; `package.json` exists solely for dev tooling
@@ -28,7 +28,7 @@ The repo's legacy `*.github.io` Pages host still dual-serves the same content an
 
 | Area | Decision |
 |------|----------|
-| Base | Hand-authored HTML5 + CSS3 + vanilla ES2020+ JS; zero build; no SSG/framework |
+| Base | Hand-authored HTML5 + CSS3 + vanilla ES2020+ JS; no SSG/framework; deploy-time minify only (`scripts/build.mjs`) |
 | CSS | One shared stylesheet `css/base.css`: CSS custom properties + small utility layer + `[dir="rtl"]` block + `.proof-*` block. No Tailwind. |
 | Firebase JS SDK | **12.18.0 exact-pinned** via gstatic ESM CDN (`https://www.gstatic.com/firebasejs/12.18.0/`), modular API only — never `*-compat.js` builds; never `npm install firebase` (the CDN import IS the dependency) |
 | Firebase products | Analytics + Anonymous Auth + Firestore (cloud Firestore, not RTDB) |
